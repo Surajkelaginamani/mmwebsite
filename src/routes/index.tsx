@@ -128,12 +128,22 @@ function Navbar({ onDownload }: { onDownload: (p: Platform) => void }) {
 function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
   return (
     <section id="top" className="relative overflow-hidden bg-hero">
-      {/* background photo */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-0 bg-cover bg-center opacity-[0.10]"
-        style={{ backgroundImage: `url(${tiffinPacking})` }}
-      />
-      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+      {/* background photo — full-bleed with ken-burns */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <img
+          src={tiffinPacking}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover opacity-30 animate-ken-burns"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-transparent" />
+      </div>
+
+      {/* animated colour blobs */}
+      <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-brand/25 blur-3xl animate-blob" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-success/25 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
+
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
         <div className="animate-fade-up">
