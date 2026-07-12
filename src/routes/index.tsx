@@ -190,8 +190,10 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:max-w-none">
-          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-20 blur-3xl" />
+        <div className="relative mx-auto flex w-full max-w-md items-center justify-center animate-slide-right lg:max-w-none">
+          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-25 blur-3xl animate-blob" />
+          <span className="absolute inset-12 -z-10 rounded-full border-2 border-brand/30 animate-pulse-ring" />
+          <span className="absolute inset-16 -z-10 rounded-full border-2 border-success/30 animate-pulse-ring" style={{ animationDelay: "1.2s" }} />
           <img
             src={phoneMockup}
             alt="MealMitra app dashboard showing today's meal, leave calendar, and monthly bill"
@@ -200,6 +202,7 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
             className="animate-float w-full max-w-sm drop-shadow-2xl lg:max-w-md"
           />
         </div>
+
       </div>
     </section>
   );
