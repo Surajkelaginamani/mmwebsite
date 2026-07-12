@@ -24,6 +24,7 @@ import {
 import phoneMockup from "@/assets/mealmitra-phone.png";
 import tiffinPacking from "@/assets/tiffin-packing.jpg";
 import tiffinDelivery from "@/assets/tiffin-delivery.jpg";
+import logoAsset from "@/assets/mealmitra-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -32,17 +33,20 @@ export const Route = createFileRoute("/")({
 type Platform = "android" | "ios";
 
 function Logo({ size = "md" }: { size?: "md" | "sm" }) {
-  const box = size === "sm" ? "h-8 w-8 text-base" : "h-10 w-10 text-lg";
+  const img = size === "sm" ? "h-9 w-9" : "h-11 w-11";
   const text = size === "sm" ? "text-lg" : "text-xl";
   return (
     <div className="flex items-center gap-2.5">
-      <div
-        className={`${box} grid place-items-center rounded-xl bg-gradient-brand text-brand-foreground font-display font-extrabold shadow-soft`}
-      >
-        M
-      </div>
-      <span className={`${text} font-display font-extrabold tracking-tight text-brand`}>
-        MealMitra
+      <img
+        src={logoAsset.url}
+        alt="MealMitra logo"
+        width={96}
+        height={96}
+        className={`${img} object-contain drop-shadow-sm transition-transform duration-500 hover:rotate-6 hover:scale-110`}
+      />
+      <span className={`${text} font-display font-extrabold tracking-tight`}>
+        <span className="text-brand">Meal</span>
+        <span className="text-success">Mitra</span>
       </span>
     </div>
   );
@@ -124,15 +128,25 @@ function Navbar({ onDownload }: { onDownload: (p: Platform) => void }) {
 function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
   return (
     <section id="top" className="relative overflow-hidden bg-hero">
-      {/* background photo */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-0 bg-cover bg-center opacity-[0.10]"
-        style={{ backgroundImage: `url(${tiffinPacking})` }}
-      />
-      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+      {/* background photo — full-bleed with ken-burns */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <img
+          src={tiffinPacking}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover opacity-30 animate-ken-burns"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-transparent" />
+      </div>
+
+      {/* animated colour blobs */}
+      <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-brand/25 blur-3xl animate-blob" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-success/25 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
+
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
-        <div className="animate-fade-up">
+        <div className="animate-slide-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
             Early Access · Launching Soon
@@ -176,8 +190,10 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:max-w-none">
-          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-20 blur-3xl" />
+        <div className="relative mx-auto flex w-full max-w-md items-center justify-center animate-slide-right lg:max-w-none">
+          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-25 blur-3xl animate-blob" />
+          <span className="absolute inset-12 -z-10 rounded-full border-2 border-brand/30 animate-pulse-ring" />
+          <span className="absolute inset-16 -z-10 rounded-full border-2 border-success/30 animate-pulse-ring" style={{ animationDelay: "1.2s" }} />
           <img
             src={phoneMockup}
             alt="MealMitra app dashboard showing today's meal, leave calendar, and monthly bill"
@@ -186,6 +202,7 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
             className="animate-float w-full max-w-sm drop-shadow-2xl lg:max-w-md"
           />
         </div>
+
       </div>
     </section>
   );
@@ -229,10 +246,16 @@ function Problem() {
 
   return (
     <section id="problem" className="relative overflow-hidden bg-background py-20 sm:py-28">
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-cover bg-center opacity-[0.06]"
-        style={{ backgroundImage: `url(${tiffinDelivery})` }}
-      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 overflow-hidden">
+        <img
+          src={tiffinDelivery}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover opacity-20 animate-ken-burns"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/70 to-background" />
+      </div>
+
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Problem"
@@ -244,10 +267,11 @@ function Problem() {
           {[
             { title: "For Customers", items: customer, accent: "bg-brand/10 text-brand" },
             { title: "For Home Kitchens", items: kitchen, accent: "bg-success/10 text-success" },
-          ].map((card) => (
+          ].map((card, ci) => (
             <div
               key={card.title}
-              className="rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
+              className="animate-fade-up rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition duration-500 hover:-translate-y-2 hover:shadow-glow"
+              style={{ animationDelay: `${ci * 120}ms` }}
             >
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${card.accent}`}
@@ -281,8 +305,12 @@ function Showcase() {
         {[
           { src: tiffinPacking, title: "Cooked with care", body: "Home kitchens plate meals fresh, every single morning." },
           { src: tiffinDelivery, title: "Delivered on time", body: "Riders reach students & professionals — hot, hygienic, on schedule." },
-        ].map((c) => (
-          <div key={c.title} className="group relative overflow-hidden rounded-3xl shadow-soft">
+        ].map((c, i) => (
+          <div
+            key={c.title}
+            className="group relative overflow-hidden rounded-3xl shadow-soft animate-fade-up"
+            style={{ animationDelay: `${i * 150}ms` }}
+          >
             <img
               src={c.src}
               alt={c.title}
@@ -335,10 +363,10 @@ function Solution() {
           {features.map(({ icon: Icon, title, body }, i) => (
             <div
               key={title}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
-              style={{ animationDelay: `${i * 100}ms` }}
+              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition duration-500 animate-fade-up hover:-translate-y-2 hover:shadow-glow"
+              style={{ animationDelay: `${i * 120}ms` }}
             >
-              <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft">
+              <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Icon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-xl font-bold text-foreground">
@@ -388,7 +416,8 @@ function Install({ onDownload }: { onDownload: (p: Platform) => void }) {
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li
               key={title}
-              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft"
+              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft animate-fade-up transition duration-500 hover:-translate-y-1 hover:shadow-glow"
+              style={{ animationDelay: `${i * 120}ms` }}
             >
               <div className="flex items-center justify-between">
                 <span className="font-display text-4xl font-extrabold text-brand/20">
