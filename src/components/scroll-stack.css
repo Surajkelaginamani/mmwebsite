@@ -1,0 +1,34 @@
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack-inner {
+  min-height: 100vh;
+  padding: 5rem 0 24rem;
+}
+
+.scroll-stack-card {
+  position: relative;
+  width: 100%;
+  min-height: 20rem;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+.scroll-stack-end {
+  width: 100%;
+  height: 1px;
+}
+
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .scroll-stack-inner {
+    min-height: auto;
+    padding: 2.5rem 0 0;
+  }
+
+  .scroll-stack-card {
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
+}

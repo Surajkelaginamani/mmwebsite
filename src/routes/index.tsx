@@ -24,7 +24,9 @@ import {
 import phoneMockup from "@/assets/mealmitra-phone.png";
 import tiffinPacking from "@/assets/tiffin-packing.jpg";
 import tiffinDelivery from "@/assets/tiffin-delivery.jpg";
-import logoAsset from "@/assets/mealmitra-logo.png.asset.json";
+import logoIcon from "@/assets/logo-icon.png";
+import ScrollStack, { ScrollStackItem } from "@/components/scroll-stack";
+import ScrollVelocity from "@/components/ScrollVelocity";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -33,16 +35,16 @@ export const Route = createFileRoute("/")({
 type Platform = "android" | "ios";
 
 function Logo({ size = "md" }: { size?: "md" | "sm" }) {
-  const img = size === "sm" ? "h-9 w-9" : "h-11 w-11";
-  const text = size === "sm" ? "text-lg" : "text-xl";
+  const img = size === "sm" ? "h-10 w-10" : "h-14 w-14";
+  const text = size === "sm" ? "text-xl" : "text-2xl";
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-2">
       <img
-        src={logoAsset.url}
+        src={logoIcon}
         alt="MealMitra logo"
-        width={96}
-        height={96}
-        className={`${img} object-contain drop-shadow-sm transition-transform duration-500 hover:rotate-6 hover:scale-110`}
+        width={56}
+        height={56}
+        className={`${img} min-w-[40px] animate-gentle-bob object-contain drop-shadow-sm transition-transform duration-500 hover:rotate-6 hover:scale-110`}
       />
       <span className={`${text} font-display font-extrabold tracking-tight`}>
         <span className="text-brand">Meal</span>
@@ -61,7 +63,7 @@ const NAV_LINKS = [
 function Navbar({ onDownload }: { onDownload: (p: Platform) => void }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 animate-fade-in border-b border-border/60 bg-background/80 backdrop-blur-lg">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <a href="#top" className="shrink-0"><Logo /></a>
 
@@ -155,6 +157,7 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
             Your daily tiffin,{" "}
             <span className="text-brand">finally organized.</span>
           </h1>
+          
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Connect with local home kitchens, manage your meal subscriptions,
             track leaves, and automate billing—all in one place.
@@ -163,16 +166,16 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               onClick={() => onDownload("android")}
-              className="group inline-flex items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-brand-foreground shadow-glow transition hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-brand-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:scale-[1.02] animate-glow-pulse"
             >
-              <Smartphone className="h-5 w-5" />
+              <Smartphone className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               Download for Android
             </button>
             <button
               onClick={() => onDownload("ios")}
-              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card/80 backdrop-blur px-5 py-4 text-base font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-brand/40"
+              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card/80 backdrop-blur px-5 py-4 text-base font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-brand/40"
             >
-              <Apple className="h-5 w-5" />
+              <Apple className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-[-1px]" />
               Download for iOS
             </button>
           </div>
@@ -218,7 +221,7 @@ function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="mx-auto max-w-2xl animate-fade-up text-center">
       <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
         {eyebrow}
       </span>
@@ -270,7 +273,7 @@ function Problem() {
           ].map((card, ci) => (
             <div
               key={card.title}
-              className="animate-fade-up rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition duration-500 hover:-translate-y-2 hover:shadow-glow"
+              className="animate-fade-up rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-glow"
               style={{ animationDelay: `${ci * 120}ms` }}
             >
               <span
@@ -281,7 +284,7 @@ function Problem() {
               <ul className="mt-6 space-y-5">
                 {card.items.map(({ icon: Icon, text }, i) => (
                   <li key={i} className="flex items-start gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-muted text-foreground">
+                    <span className="grid h-11 w-11 shrink-0 animate-gentle-bob place-items-center rounded-2xl bg-muted text-foreground">
                       <Icon className="h-5 w-5" />
                     </span>
                     <p className="pt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -359,14 +362,13 @@ function Solution() {
           subtitle="Everything a modern tiffin subscription needs — bundled into one calm, reliable app."
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <ScrollStack className="mt-2" rotationAmount={0.35} blurAmount={0.4}>
           {features.map(({ icon: Icon, title, body }, i) => (
-            <div
+            <ScrollStackItem
               key={title}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition duration-500 animate-fade-up hover:-translate-y-2 hover:shadow-glow"
-              style={{ animationDelay: `${i * 120}ms` }}
+              itemClassName="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-glow"
             >
-              <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+              <div className="mb-6 grid h-14 w-14 animate-gentle-bob place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Icon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-xl font-bold text-foreground">
@@ -376,9 +378,9 @@ function Solution() {
                 {body}
               </p>
               <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-success/10 opacity-0 transition group-hover:opacity-100" />
-            </div>
+            </ScrollStackItem>
           ))}
-        </div>
+        </ScrollStack>
       </div>
     </section>
   );
@@ -416,7 +418,7 @@ function Install({ onDownload }: { onDownload: (p: Platform) => void }) {
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li
               key={title}
-              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft animate-fade-up transition duration-500 hover:-translate-y-1 hover:shadow-glow"
+              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft animate-fade-up transition duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-glow"
               style={{ animationDelay: `${i * 120}ms` }}
             >
               <div className="flex items-center justify-between">
@@ -437,7 +439,7 @@ function Install({ onDownload }: { onDownload: (p: Platform) => void }) {
           ))}
         </ol>
 
-        <div className="mt-10 rounded-3xl border border-brand/20 bg-gradient-brand p-8 text-center shadow-glow sm:p-10">
+        <div className="mt-10 rounded-3xl border border-brand/20 bg-gradient-brand p-8 text-center shadow-glow transition duration-500 hover:-translate-y-1 hover:scale-[1.01] sm:p-10">
           <h3 className="font-display text-2xl font-extrabold text-brand-foreground sm:text-3xl">
             Ready to ditch the notebook?
           </h3>
@@ -576,6 +578,7 @@ function Landing() {
       <Navbar onDownload={open} />
       <main>
         <Hero onDownload={open} />
+
         <Problem />
         <Showcase />
         <Solution />
