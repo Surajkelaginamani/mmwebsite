@@ -146,7 +146,7 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
 
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
-        <div className="animate-fade-up">
+        <div className="animate-slide-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
             Early Access · Launching Soon
@@ -246,10 +246,16 @@ function Problem() {
 
   return (
     <section id="problem" className="relative overflow-hidden bg-background py-20 sm:py-28">
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-cover bg-center opacity-[0.06]"
-        style={{ backgroundImage: `url(${tiffinDelivery})` }}
-      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 overflow-hidden">
+        <img
+          src={tiffinDelivery}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover opacity-20 animate-ken-burns"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/70 to-background" />
+      </div>
+
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Problem"
