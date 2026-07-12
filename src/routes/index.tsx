@@ -125,48 +125,69 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
   return (
     <section id="top" className="relative overflow-hidden bg-hero">
       {/* background photo */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-0 bg-cover bg-center opacity-[0.10]"
-        style={{ backgroundImage: `url(${tiffinPacking})` }}
-      />
-      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 animate-ken-burns bg-cover bg-center opacity-40"
+          style={{ backgroundImage: `url(${tiffinPacking})` }}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-background/80 to-background" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
-        <div className="animate-fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+        <div>
+          <span
+            className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success"
+            style={{ animationDelay: "0ms" }}
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
             Early Access · Launching Soon
           </span>
-          <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
+          <h1
+            className="mt-5 animate-fade-up font-display text-4xl font-extrabold leading-[1.05] text-foreground sm:text-5xl md:text-6xl"
+            style={{ animationDelay: "80ms" }}
+          >
             Your daily tiffin,{" "}
             <span className="text-brand">finally organized.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p
+            className="mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-muted-foreground sm:text-lg"
+            style={{ animationDelay: "180ms" }}
+          >
             Connect with local home kitchens, manage your meal subscriptions,
             track leaves, and automate billing—all in one place.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            className="mt-8 flex animate-fade-up flex-wrap items-center gap-3"
+            style={{ animationDelay: "280ms" }}
+          >
             <button
               onClick={() => onDownload("android")}
-              className="group inline-flex items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-brand-foreground shadow-glow transition hover:-translate-y-0.5"
+              className="group inline-flex animate-pulse-glow items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-brand-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:scale-[1.02]"
             >
-              <Smartphone className="h-5 w-5" />
+              <Smartphone className="h-5 w-5 transition group-hover:rotate-[-8deg]" />
               Download for Android
             </button>
             <button
               onClick={() => onDownload("ios")}
-              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card/80 backdrop-blur px-5 py-4 text-base font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-brand/40"
+              className="group inline-flex items-center gap-2 rounded-2xl border border-border bg-card/80 backdrop-blur px-5 py-4 text-base font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:scale-[1.02]"
             >
-              <Apple className="h-5 w-5" />
+              <Apple className="h-5 w-5 transition group-hover:rotate-[-8deg]" />
               Download for iOS
             </button>
           </div>
-          <p className="mt-3 text-xs font-medium text-muted-foreground">
+          <p
+            className="mt-3 animate-fade-up text-xs font-medium text-muted-foreground"
+            style={{ animationDelay: "360ms" }}
+          >
             Version 1.0.0 · Early Access · Free during beta
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
+          <div
+            className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 text-xs text-muted-foreground"
+            style={{ animationDelay: "440ms" }}
+          >
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-success" /> Verified home kitchens
             </span>
@@ -176,8 +197,9 @@ function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:max-w-none">
-          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-20 blur-3xl" />
+        <div className="relative mx-auto flex w-full max-w-md animate-reveal items-center justify-center lg:max-w-none" style={{ animationDelay: "200ms" }}>
+          <div className="absolute inset-0 -z-10 animate-pulse rounded-full bg-gradient-brand opacity-25 blur-3xl" />
+
           <img
             src={phoneMockup}
             alt="MealMitra app dashboard showing today's meal, leave calendar, and monthly bill"
@@ -229,10 +251,13 @@ function Problem() {
 
   return (
     <section id="problem" className="relative overflow-hidden bg-background py-20 sm:py-28">
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-cover bg-center opacity-[0.06]"
-        style={{ backgroundImage: `url(${tiffinDelivery})` }}
-      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 overflow-hidden md:w-1/2">
+        <div
+          className="absolute inset-0 animate-ken-burns bg-cover bg-center opacity-30"
+          style={{ backgroundImage: `url(${tiffinDelivery})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/70 to-background" />
+      </div>
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Problem"
