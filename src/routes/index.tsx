@@ -267,10 +267,11 @@ function Problem() {
           {[
             { title: "For Customers", items: customer, accent: "bg-brand/10 text-brand" },
             { title: "For Home Kitchens", items: kitchen, accent: "bg-success/10 text-success" },
-          ].map((card) => (
+          ].map((card, ci) => (
             <div
               key={card.title}
-              className="rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
+              className="animate-fade-up rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition duration-500 hover:-translate-y-2 hover:shadow-glow"
+              style={{ animationDelay: `${ci * 120}ms` }}
             >
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${card.accent}`}
@@ -304,8 +305,12 @@ function Showcase() {
         {[
           { src: tiffinPacking, title: "Cooked with care", body: "Home kitchens plate meals fresh, every single morning." },
           { src: tiffinDelivery, title: "Delivered on time", body: "Riders reach students & professionals — hot, hygienic, on schedule." },
-        ].map((c) => (
-          <div key={c.title} className="group relative overflow-hidden rounded-3xl shadow-soft">
+        ].map((c, i) => (
+          <div
+            key={c.title}
+            className="group relative overflow-hidden rounded-3xl shadow-soft animate-fade-up"
+            style={{ animationDelay: `${i * 150}ms` }}
+          >
             <img
               src={c.src}
               alt={c.title}
@@ -358,10 +363,10 @@ function Solution() {
           {features.map(({ icon: Icon, title, body }, i) => (
             <div
               key={title}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
-              style={{ animationDelay: `${i * 100}ms` }}
+              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft transition duration-500 animate-fade-up hover:-translate-y-2 hover:shadow-glow"
+              style={{ animationDelay: `${i * 120}ms` }}
             >
-              <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft">
+              <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-soft transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Icon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-xl font-bold text-foreground">
