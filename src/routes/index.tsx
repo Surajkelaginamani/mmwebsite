@@ -24,6 +24,7 @@ import {
 import phoneMockup from "@/assets/mealmitra-phone.png";
 import tiffinPacking from "@/assets/tiffin-packing.jpg";
 import tiffinDelivery from "@/assets/tiffin-delivery.jpg";
+import logoAsset from "@/assets/mealmitra-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Landing,
