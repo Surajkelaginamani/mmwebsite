@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import {
   Smartphone,
   Apple,
@@ -15,12 +16,20 @@ import {
   MousePointerClick,
   ShieldCheck,
   Check,
+  Menu,
+  X,
+  Clock,
+  Sparkles,
 } from "lucide-react";
 import phoneMockup from "@/assets/mealmitra-phone.png";
+import tiffinPacking from "@/assets/tiffin-packing.jpg";
+import tiffinDelivery from "@/assets/tiffin-delivery.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
 });
+
+type Platform = "android" | "ios";
 
 function Logo({ size = "md" }: { size?: "md" | "sm" }) {
   const box = size === "sm" ? "h-8 w-8 text-base" : "h-10 w-10 text-lg";
@@ -39,32 +48,94 @@ function Logo({ size = "md" }: { size?: "md" | "sm" }) {
   );
 }
 
-function Navbar() {
+const NAV_LINKS = [
+  { href: "#problem", label: "Problem" },
+  { href: "#solution", label: "Features" },
+  { href: "#install", label: "Install" },
+];
+
+function Navbar({ onDownload }: { onDownload: (p: Platform) => void }) {
+  const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3.5 sm:px-8">
-        <Logo />
-        <a
-          href="#download"
-          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow sm:px-5"
-        >
-          <Download className="h-4 w-4" />
-          <span className="hidden sm:inline">Download APK</span>
-          <span className="sm:hidden">APK</span>
-        </a>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <a href="#top" className="shrink-0"><Logo /></a>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {NAV_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-sm font-medium text-muted-foreground transition hover:text-brand"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => onDownload("android")}
+            className="hidden sm:inline-flex shrink-0 items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow"
+          >
+            <Download className="h-4 w-4" />
+            Download APK
+          </button>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-foreground md:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <div className="border-t border-border/60 bg-background md:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-muted"
+              >
+                {l.label}
+              </a>
+            ))}
+            <button
+              onClick={() => {
+                setOpen(false);
+                onDownload("android");
+              }}
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground shadow-soft"
+            >
+              <Download className="h-4 w-4" />
+              Download APK
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
 
-function Hero() {
+function Hero({ onDownload }: { onDownload: (p: Platform) => void }) {
   return (
-    <section id="download" className="relative overflow-hidden bg-hero">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
+    <section id="top" className="relative overflow-hidden bg-hero">
+      {/* background photo */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-0 bg-cover bg-center opacity-[0.10]"
+        style={{ backgroundImage: `url(${tiffinPacking})` }}
+      />
+      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-6">
         <div className="animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
-            Early Access · Bypassing Play Store
+            Early Access · Launching Soon
           </span>
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
             Your daily tiffin,{" "}
@@ -76,29 +147,28 @@ function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#install"
+            <button
+              onClick={() => onDownload("android")}
               className="group inline-flex items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-brand-foreground shadow-glow transition hover:-translate-y-0.5"
             >
               <Smartphone className="h-5 w-5" />
-              Download Android APK
-            </a>
+              Download for Android
+            </button>
             <button
-              disabled
-              className="inline-flex cursor-not-allowed items-center gap-2 rounded-2xl border border-border bg-muted/60 px-5 py-4 text-base font-semibold text-muted-foreground"
+              onClick={() => onDownload("ios")}
+              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card/80 backdrop-blur px-5 py-4 text-base font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-brand/40"
             >
               <Apple className="h-5 w-5" />
-              iOS (Coming Soon)
+              Download for iOS
             </button>
           </div>
           <p className="mt-3 text-xs font-medium text-muted-foreground">
-            Version 1.0.0 · Early Access · 55 MB
+            Version 1.0.0 · Early Access · Free during beta
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-success" /> Verified home
-              kitchens
+              <ShieldCheck className="h-4 w-4 text-success" /> Verified home kitchens
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="h-4 w-4 text-success" /> No hidden fees
@@ -158,8 +228,12 @@ function Problem() {
   ];
 
   return (
-    <section className="bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="problem" className="relative overflow-hidden bg-background py-20 sm:py-28">
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-cover bg-center opacity-[0.06]"
+        style={{ backgroundImage: `url(${tiffinDelivery})` }}
+      />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Problem"
           title="The gap in the daily food ecosystem."
@@ -173,7 +247,7 @@ function Problem() {
           ].map((card) => (
             <div
               key={card.title}
-              className="rounded-3xl border border-border bg-card p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
+              className="rounded-3xl border border-border bg-card/90 backdrop-blur p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-glow"
             >
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${card.accent}`}
@@ -200,6 +274,35 @@ function Problem() {
   );
 }
 
+function Showcase() {
+  return (
+    <section className="relative bg-surface py-16 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 sm:px-8 md:grid-cols-2">
+        {[
+          { src: tiffinPacking, title: "Cooked with care", body: "Home kitchens plate meals fresh, every single morning." },
+          { src: tiffinDelivery, title: "Delivered on time", body: "Riders reach students & professionals — hot, hygienic, on schedule." },
+        ].map((c) => (
+          <div key={c.title} className="group relative overflow-hidden rounded-3xl shadow-soft">
+            <img
+              src={c.src}
+              alt={c.title}
+              width={1536}
+              height={1024}
+              loading="lazy"
+              className="h-72 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{c.title}</h3>
+              <p className="mt-1 text-sm text-white/85">{c.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Solution() {
   const features = [
     {
@@ -220,7 +323,7 @@ function Solution() {
   ];
 
   return (
-    <section className="bg-surface py-20 sm:py-28">
+    <section id="solution" className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Solution"
@@ -253,17 +356,17 @@ function Solution() {
   );
 }
 
-function Install() {
+function Install({ onDownload }: { onDownload: (p: Platform) => void }) {
   const steps = [
     {
       icon: Download,
-      title: "Download the APK",
-      body: "Tap the Download Android APK button above. The MealMitra.apk file (55 MB) will save to your device.",
+      title: "Tap Download",
+      body: "Hit the Download button. Once the app is live, the MealMitra installer will save straight to your device.",
     },
     {
       icon: MousePointerClick,
       title: "Open the file",
-      body: "Find MealMitra.apk in your Downloads folder or notification tray, then tap it to begin installation.",
+      body: "Find MealMitra in your Downloads folder or notification tray, then tap it to begin installation.",
     },
     {
       icon: Settings,
@@ -278,7 +381,7 @@ function Install() {
         <SectionHeading
           eyebrow="Installation Guide"
           title="Install in three simple steps."
-          subtitle="Since we're bypassing the Play Store for early access, here's how to get MealMitra running in under a minute."
+          subtitle="When early access opens, here's how to get MealMitra running in under a minute."
         />
 
         <ol className="mt-14 grid gap-6 md:grid-cols-3">
@@ -312,15 +415,24 @@ function Install() {
           <p className="mx-auto mt-3 max-w-lg text-sm text-brand-foreground/85 sm:text-base">
             Join the earliest wave of kitchens and subscribers shaping how India eats every day.
           </p>
-          <a
-            href="#download"
-            className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-background px-6 py-3.5 text-base font-semibold text-brand shadow-soft transition hover:-translate-y-0.5"
-          >
-            <Smartphone className="h-5 w-5" />
-            Download Android APK
-          </a>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => onDownload("android")}
+              className="inline-flex items-center gap-3 rounded-2xl bg-background px-6 py-3.5 text-base font-semibold text-brand shadow-soft transition hover:-translate-y-0.5"
+            >
+              <Smartphone className="h-5 w-5" />
+              Android
+            </button>
+            <button
+              onClick={() => onDownload("ios")}
+              className="inline-flex items-center gap-3 rounded-2xl border border-brand-foreground/30 bg-brand-foreground/10 px-6 py-3.5 text-base font-semibold text-brand-foreground backdrop-blur transition hover:-translate-y-0.5"
+            >
+              <Apple className="h-5 w-5" />
+              iOS
+            </button>
+          </div>
           <p className="mt-3 text-xs text-brand-foreground/70">
-            Version 1.0.0 · Early Access · 55 MB
+            Version 1.0.0 · Early Access
           </p>
         </div>
       </div>
@@ -331,7 +443,7 @@ function Install() {
 function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-8 sm:px-8 sm:flex sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 sm:px-8">
         <Logo size="sm" />
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <a href="#" className="transition hover:text-brand">Privacy Policy</a>
@@ -345,17 +457,103 @@ function Footer() {
   );
 }
 
+function ComingSoonModal({
+  platform,
+  onClose,
+}: {
+  platform: Platform;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  const isIos = platform === "ios";
+  const Icon = isIos ? Apple : Smartphone;
+  const label = isIos ? "iOS App" : "Android APK";
+
+  return (
+    <div
+      className="fixed inset-0 z-50 grid place-items-center px-4 py-6 animate-fade-up"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        className="absolute inset-0 bg-foreground/60 backdrop-blur-md"
+        onClick={onClose}
+      />
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-border bg-card shadow-glow">
+        {/* gradient banner */}
+        <div className="relative h-32 overflow-hidden bg-gradient-brand">
+          <div className="absolute -left-6 -top-6 h-24 w-24 rounded-full bg-brand-foreground/15 blur-2xl" />
+          <div className="absolute -bottom-8 -right-4 h-28 w-28 rounded-full bg-success/40 blur-2xl" />
+          <div className="relative flex h-full items-center justify-center">
+            <div className="grid h-16 w-16 place-items-center rounded-2xl bg-brand-foreground/15 backdrop-blur">
+              <Icon className="h-8 w-8 text-brand-foreground" />
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-brand-foreground/15 text-brand-foreground backdrop-blur transition hover:bg-brand-foreground/25"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="p-7 text-center sm:p-8">
+          <span className="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
+            <Clock className="h-3.5 w-3.5" />
+            Coming Soon
+          </span>
+          <h3 className="mt-4 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+            {label} is almost ready!
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            We're putting the final touches on MealMitra. Early access opens
+            very soon — thanks for being one of the first to believe in us.
+          </p>
+
+          <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-border bg-muted/60 px-4 py-3 text-xs font-medium text-muted-foreground">
+            <Sparkles className="h-4 w-4 text-brand" />
+            You'll be the first to know when we launch.
+          </div>
+
+          <button
+            onClick={onClose}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 py-3.5 text-sm font-semibold text-brand-foreground shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow"
+          >
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Landing() {
+  const [modal, setModal] = useState<Platform | null>(null);
+  const open = (p: Platform) => setModal(p);
+  const close = () => setModal(null);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
+      <Navbar onDownload={open} />
       <main>
-        <Hero />
+        <Hero onDownload={open} />
         <Problem />
+        <Showcase />
         <Solution />
-        <Install />
+        <Install onDownload={open} />
       </main>
       <Footer />
+      {modal && <ComingSoonModal platform={modal} onClose={close} />}
     </div>
   );
 }
