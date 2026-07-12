@@ -251,10 +251,13 @@ function Problem() {
 
   return (
     <section id="problem" className="relative overflow-hidden bg-background py-20 sm:py-28">
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-cover bg-center opacity-[0.06]"
-        style={{ backgroundImage: `url(${tiffinDelivery})` }}
-      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 overflow-hidden md:w-1/2">
+        <div
+          className="absolute inset-0 animate-ken-burns bg-cover bg-center opacity-30"
+          style={{ backgroundImage: `url(${tiffinDelivery})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/70 to-background" />
+      </div>
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="The Problem"
