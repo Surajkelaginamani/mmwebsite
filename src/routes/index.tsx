@@ -416,7 +416,8 @@ function Install({ onDownload }: { onDownload: (p: Platform) => void }) {
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li
               key={title}
-              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft"
+              className="relative rounded-3xl border border-border bg-card p-7 shadow-soft animate-fade-up transition duration-500 hover:-translate-y-1 hover:shadow-glow"
+              style={{ animationDelay: `${i * 120}ms` }}
             >
               <div className="flex items-center justify-between">
                 <span className="font-display text-4xl font-extrabold text-brand/20">
