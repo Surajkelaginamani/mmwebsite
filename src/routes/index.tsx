@@ -33,17 +33,20 @@ export const Route = createFileRoute("/")({
 type Platform = "android" | "ios";
 
 function Logo({ size = "md" }: { size?: "md" | "sm" }) {
-  const box = size === "sm" ? "h-8 w-8 text-base" : "h-10 w-10 text-lg";
+  const img = size === "sm" ? "h-9 w-9" : "h-11 w-11";
   const text = size === "sm" ? "text-lg" : "text-xl";
   return (
     <div className="flex items-center gap-2.5">
-      <div
-        className={`${box} grid place-items-center rounded-xl bg-gradient-brand text-brand-foreground font-display font-extrabold shadow-soft`}
-      >
-        M
-      </div>
-      <span className={`${text} font-display font-extrabold tracking-tight text-brand`}>
-        MealMitra
+      <img
+        src={logoAsset.url}
+        alt="MealMitra logo"
+        width={96}
+        height={96}
+        className={`${img} object-contain drop-shadow-sm transition-transform duration-500 hover:rotate-6 hover:scale-110`}
+      />
+      <span className={`${text} font-display font-extrabold tracking-tight`}>
+        <span className="text-brand">Meal</span>
+        <span className="text-success">Mitra</span>
       </span>
     </div>
   );
