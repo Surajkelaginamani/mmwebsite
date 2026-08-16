@@ -9,7 +9,7 @@ export const translations = {
     nav_download_apk: "Download APK",
 
     // Hero
-    hero_badge: "Early Access · Launching Soon",
+    hero_badge: "Early Access · Launching Soon for iOS",
     hero_headline_1: "Your daily tiffin,",
     hero_headline_2: "finally organized.",
     hero_sub:
@@ -106,7 +106,7 @@ export const translations = {
     nav_download_apk: "APK डाउनलोड करा",
 
     // Hero
-    hero_badge: "लवकरच येत आहे · अर्ली ॲक्सेस",
+    hero_badge: "iOS साठी लवकरच येत आहे · अर्ली ॲक्सेस",
     hero_headline_1: "आपला रोजचा डबा,",
     hero_headline_2: "आता व्यवस्थित.",
     hero_sub:

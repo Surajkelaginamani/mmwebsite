@@ -907,7 +907,18 @@ function ScrollRevealInit() {
 /* ─── Landing (inner) ────────────────────────────────────────── */
 function Landing() {
   const [modal, setModal] = useState<Platform | null>(null);
-  const open = (p: Platform) => setModal(p);
+  const open = (p: Platform) => {
+    if (p === "android") {
+      const a = document.createElement("a");
+      a.href = "/app-release.apk";
+      a.download = "MealMitra.apk";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } else {
+      setModal(p);
+    }
+  };
   const close = () => setModal(null);
 
   return (
